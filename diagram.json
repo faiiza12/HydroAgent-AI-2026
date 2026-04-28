@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "author": "Arya",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 0, "left": 0, "attrs": {} },
+    { "type": "wokwi-led", "id": "led1", "top": 44.4, "left": 128.6, "attrs": { "color": "red" } },
+    {
+      "type": "wokwi-led",
+      "id": "led2",
+      "top": 73.2,
+      "left": 157.4,
+      "attrs": { "color": "limegreen" }
+    },
+    { "type": "wokwi-potentiometer", "id": "pot1", "top": 37.1, "left": -115.4, "attrs": {} }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "pot1:GND", "esp:GND.1", "black", [ "v0" ] ],
+    [ "pot1:SIG", "esp:34", "green", [ "v28.8", "h57.2", "v-67.2" ] ],
+    [ "pot1:VCC", "esp:3V3", "red", [ "v19.2", "h37.6", "v-96" ] ],
+    [ "led1:C", "esp:GND.3", "green", [ "v0" ] ],
+    [ "led1:A", "esp:19", "green", [ "v0" ] ],
+    [ "led2:C", "esp:GND.3", "green", [ "v0", "h-9.2", "v-76.8", "h-38.4", "v38.4" ] ],
+    [ "led2:A", "esp:18", "green", [ "v19.2", "h-67.2", "v-28.8" ] ]
+  ],
+  "dependencies": {}
+}
